@@ -1,0 +1,24 @@
+# win11 VM (10.0.2.4) -> lab01-ubuntu (10.0.2.3), VirtualBox NAT Network "NatNetwork", 2026-12-13
+PS C:\Users\yasmin> New-NetFirewallRule -DisplayName "ICMP-In" -Protocol ICMPv4 -IcmpType 8 -Action Allow; ipconfig; ping 10.0.2.3
+DisplayName : ICMP-In
+Enabled     : True
+Direction   : Inbound
+Action      : Allow
+PrimaryStatus : OK
+
+Windows IP Configuration
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : 10.0.2.4
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.0.2.1
+
+Pinging 10.0.2.3 with 32 bytes of data:
+Reply from 10.0.2.3: bytes=32 time=2ms TTL=64
+Reply from 10.0.2.3: bytes=32 time<1ms TTL=64
+Reply from 10.0.2.3: bytes=32 time=1ms TTL=64
+Reply from 10.0.2.3: bytes=32 time<1ms TTL=64
+
+Ping statistics for 10.0.2.3:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 2ms, Average = 0ms
