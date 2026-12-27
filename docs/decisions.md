@@ -24,3 +24,11 @@ Format: **Considered · Chose · Why · Cost (KZT)**. Prices are approximate (Ka
 - **Chose:** (c) `shipping` share on UBU-ROUTER (Samba).
 - **Why:** Warehouse gets the shipping lists it needs, but has no route to any office PC. One firewall rule stays simple: warehouse → office = drop.
 - **Cost:** 0 KZT (Samba is free). Trade-off: office staff must put the lists in the right folder; the router now also stores files.
+
+## D6 — Office PC model and the rule for old warehouse PCs
+
+- **Considered:** (a) Dell OptiPlex 7020: i3-12100, 8 GB RAM, 256 GB SSD, 372 520 KZT; (b) HP ProDesk 2 SFF: i5-14400, 16 GB RAM, 512 GB SSD, 632 780 KZT; (c) HP 290 G4: i3-10100, 8 GB RAM, 1 TB HDD, 263 380 KZT.
+- **Chose:** (a) Dell OptiPlex 7020.
+- **Why:** The office works with documents, email and accounting, so an i3 is enough. The HP 290 is cheaper, but it has a slow HDD. The ProDesk is faster, but costs 260 260 KZT more.
+- **Change to D2:** Windows 10 is no longer supported, so we also check if an old PC can run Windows 11. If it can, we add an SSD and RAM. If it cannot, we install Linux, but only if the scanner and label printer work. Otherwise we replace the PC.
+- **Cost:** 372 520 KZT for one office PC. Upgrade of one warehouse PC: 42 516–58 893 KZT (in D2 we expected ~27 000). A new warehouse PC: 269 990 KZT. Trade-off: 8 GB RAM may not be enough later, and warehouse staff must get used to Linux. Prices: Kaspi and Forcecom, 27 Dec 2026.
