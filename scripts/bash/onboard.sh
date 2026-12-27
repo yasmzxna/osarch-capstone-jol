@@ -39,7 +39,7 @@ fi
 # 3. Check: what this user can open
 id "$login"
 for r in office warehouse; do
-    if runuser -u "$login" -- test -r "/srv/jol/$r"; then
+    if runuser -u "$login" -- ls "/srv/jol/$r"; then
         echo "$login can open /srv/jol/$r"
     else
         echo "$login can NOT open /srv/jol/$r"
