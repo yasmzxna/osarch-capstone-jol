@@ -25,6 +25,20 @@ Format: **Considered · Chose · Why · Cost (KZT)**. Prices are approximate (Ka
 - **Why:** Warehouse gets the shipping lists it needs, but has no route to any office PC. One firewall rule stays simple: warehouse → office = drop.
 - **Cost:** 0 KZT (Samba is free). Trade-off: office staff must put the lists in the right folder; the router now also stores files.
 
+## D4 — How to create accounts for new employees
+
+- **Considered:** (a) Active Directory domain on Windows Server; (b) local accounts created by a script on Windows and Ubuntu; (c) create every account by hand.
+- **Chose:** (b) local accounts + script `onboard.ps1`, which also starts `onboard.sh` on Ubuntu.
+- **Why:** The client has 8 office staff and 6 shared warehouse PCs, so a domain is too much for now. The script makes the same groups (`office`, `warehouse`) and folders on both systems, and the warehouse group has no rights on the office folder. It can be run again: if something exists, it writes "already exists" and goes on.
+- **Cost:** 0 KZT. A domain needs a Windows Server license and a person who looks after it. Trade-off: local accounts are separate on every PC, so a password must be changed on each one.
+
+## D5 — How to collect the inventory
+
+- **Considered:** (a) check every machine by hand; (b) a PowerShell script that gets the Ubuntu data over SSH; (c) an inventory server such as GLPI.
+- **Chose:** (b) `inventory.ps1` + `inventory.sh` over SSH.
+- **Why:** One command on Windows makes one CSV with both machines. By hand it is slow and easy to make a mistake. GLPI is free, but it needs its own server and database.
+- **Cost:** 0 KZT, SSH is free on both systems. Trade-off: Ubuntu must be on, and SSH asks for the password every time. For now the script covers only our two lab machines.
+
 ## D6 — Office PC model and the rule for old warehouse PCs
 
 - **Considered:** (a) Dell OptiPlex 7020: i3-12100, 8 GB RAM, 256 GB SSD, 372 520 KZT; (b) HP ProDesk 2 SFF: i5-14400, 16 GB RAM, 512 GB SSD, 632 780 KZT; (c) HP 290 G4: i3-10100, 8 GB RAM, 1 TB HDD, 263 380 KZT.
