@@ -33,8 +33,36 @@ BUILD-LOG.md who did what, week by week
 docs/        architecture.md, decisions.md, hardware-standard.md
 scripts/     onboarding, inventory, scheduled job (Bash + PowerShell) — Milestone 2+
 runbooks/    step-by-step guides for the client
-evidence/    screenshots (ping test)
+evidence/    screenshots (ping, inventory, onboarding), inventory.csv
 ```
+
+## How to run the scripts
+
+Both machines must be on and SSH must work from Windows to Ubuntu. Open PowerShell as administrator in `scripts\powershell`.
+`name` is your Ubuntu user, the IP is shown by `ip -br a` on Ubuntu.
+
+Inventory: one command, the result is `evidence/inventory.csv`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\inventory.ps1 -UbuntuUser name -UbuntuIP 192.168.64.3
+```
+
+Onboarding: copy `onboard.sh` to Ubuntu once, then one command creates the employee on both machines. The role is `office` or `warehouse`.
+
+```powershell
+scp ..\bash\onboard.sh name@192.168.64.3:onboard.sh
+powershell -ExecutionPolicy Bypass -File .\onboard.ps1 -Login a.test -Role warehouse -UbuntuUser name -UbuntuIP 192.168.64.3
+```
+
+Passwords are typed when the script runs. They are not saved in the code.
+
+## Why Bash or PowerShell
+
+| Task | Shell | Why |
+|---|---|---|
+| Data and accounts on Windows | PowerShell | It has ready commands: `Get-CimInstance`, `New-LocalUser`, `New-LocalGroup` |
+| Data and accounts on Ubuntu | Bash | It is already there, and `lscpu`, `free`, `df`, `useradd` work without installing anything |
+| Start everything and write the CSV | PowerShell | The admin works on Windows, and `Export-Csv` makes the file |
 
 ## AI usage
 
@@ -48,4 +76,7 @@ We used Claude (Anthropic) as a helper. The table shows what it did in each file
 | docs/hardware-standard.md | Found the prices on Kaspi and Forcecom, proposed the keep-or-replace rule, wrote the first draft |
 | docs/decisions.md (D6) | First draft of the entry, prices from Kaspi and Forcecom |
 | BUILD-LOG.md | First draft of the table |
-| evidence/ | No AI — screenshots taken by the team |
+| docs/decisions.md (D4, D5) | First draft of the entries |
+| scripts/bash/, scripts/powershell/ | Wrote the inventory and onboarding scripts |
+| evidence/ (ping) | No AI — screenshots taken by the team |
+| evidence/ (inventory, onboarding) | Started the scripts on Arsen's virtual machines and took the screenshots |
